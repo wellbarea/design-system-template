@@ -1,0 +1,26 @@
+{
+  "fontWeight": {
+    "$type": "fontWeight",
+    "light": {
+      "$value": 300
+    },
+    "regular": {
+      "$value": 400
+    },
+    "medium": {
+      "$value": 500
+    },
+    "semibold": {
+      "$value": 600
+    },
+    "bold": {
+      "$value": 700
+    },
+    "ultrabold": {
+      "$value": 800
+    },
+    "bolder": {
+      "$value": "bolder"
+    }
+  }
+}

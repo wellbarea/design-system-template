@@ -1,0 +1,233 @@
+{
+  "colors": {
+    "$type": "color",
+    "neutral": {
+      "50": {
+        "$value": "#e8e6ec"
+      },
+      "100": {
+        "$value": "#d1ced9"
+      },
+      "200": {
+        "$value": "#bab5c6"
+      },
+      "300": {
+        "$value": "#a39cb3"
+      },
+      "400": {
+        "$value": "#8c84a0"
+      },
+      "500": {
+        "$value": "#746b8c"
+      },
+      "600": {
+        "$value": "#5d5279"
+      },
+      "700": {
+        "$value": "#463966"
+      },
+      "800": {
+        "$value": "#2f2153"
+      },
+      "900": {
+        "$value": "#180840"
+      }
+    },
+    "primary": {
+      "25": {
+        "$value": "#f7f5fe"
+      },
+      "50": {
+        "$value": "#ece4ff"
+      },
+      "100": {
+        "$value": "#d0bcff"
+      },
+      "200": {
+        "$value": "#b18fff"
+      },
+      "300": {
+        "$value": "#9262fe"
+      },
+      "400": {
+        "$value": "#7a41fe"
+      },
+      "500": {
+        "$value": "#631ffe"
+      },
+      "600": {
+        "$value": "#5b1bfe"
+      },
+      "700": {
+        "$value": "#5117fe"
+      },
+      "800": {
+        "$value": "#4712fe"
+      },
+      "900": {
+        "$value": "#350afd"
+      }
+    },
+    "success": {
+      "50": {
+        "$value": "#e1faf7"
+      },
+      "100": {
+        "$value": "#b3f2ec"
+      },
+      "200": {
+        "$value": "#80eadf"
+      },
+      "300": {
+        "$value": "#4de2d2"
+      },
+      "400": {
+        "$value": "#27dbc9"
+      },
+      "500": {
+        "$value": "#01d5bf"
+      },
+      "600": {
+        "$value": "#01d0b9"
+      },
+      "700": {
+        "$value": "#01cab1"
+      },
+      "800": {
+        "$value": "#01c4a9"
+      },
+      "900": {
+        "$value": "#00ba9b"
+      }
+    },
+    "warning": {
+      "50": {
+        "$value": "#fffcec"
+      },
+      "100": {
+        "$value": "#fff7cf"
+      },
+      "200": {
+        "$value": "#fff1af"
+      },
+      "300": {
+        "$value": "#ffeb8e"
+      },
+      "400": {
+        "$value": "#ffe776"
+      },
+      "500": {
+        "$value": "#ffe35e"
+      },
+      "600": {
+        "$value": "#ffe056"
+      },
+      "700": {
+        "$value": "#ffdc4c"
+      },
+      "800": {
+        "$value": "#ffd842"
+      },
+      "900": {
+        "$value": "#ffd031"
+      }
+    },
+    "danger": {
+      "50": {
+        "$value": "#feebeb"
+      },
+      "100": {
+        "$value": "#fcd6d6"
+      },
+      "200": {
+        "$value": "#fbc2c2"
+      },
+      "300": {
+        "$value": "#faaeae"
+      },
+      "400": {
+        "$value": "#f89999"
+      },
+      "500": {
+        "$value": "#f78585"
+      },
+      "600": {
+        "$value": "#f46e6e"
+      },
+      "700": {
+        "$value": "#f25757"
+      },
+      "800": {
+        "$value": "#ef4040"
+      },
+      "900": {
+        "$value": "#ec2929"
+      }
+    },
+    "background": {
+      "paper": {
+        "$value": "#ffffff"
+      },
+      "default": {
+        "$value": "#f6f6f6"
+      },
+      "darkGrey": {
+        "$value": "#efefef"
+      },
+      "divider": {
+        "$value": "#efefef"
+      },
+      "transparent": {
+        "$value": "transparent"
+      }
+    },
+    "main": {
+      "primary": {
+        "$value": "#631ffe"
+      },
+      "secondary": {
+        "$value": "#01d5bf"
+      },
+      "accent": {
+        "$value": "#ffe35e"
+      }
+    },
+    "text": {
+      "onBackground": {
+        "$value": "#180840"
+      },
+      "onBackgroundMedium": {
+        "$value": "#5f547a"
+      },
+      "onBackgroundLight": {
+        "$value": "#a19bb0"
+      },
+      "onBackgroundUltraLight": {
+        "$value": "#d5d3dd"
+      },
+      "onAccent": {
+        "$value": "#180840"
+      },
+      "onSecondary": {
+        "$value": "#180840"
+      },
+      "onPrimary": {
+        "$value": "#ffffff"
+      },
+      "onPrimaryLight": {
+        "$value": "#fcfcfc"
+      }
+    },
+    "states": {
+      "error": {
+        "$value": "#f78585"
+      },
+      "onPrimary": {
+        "$value": "#02d5bf"
+      },
+      "onPrimaryLight": {
+        "$value": "#ffe35e"
+      }
+    }
+  }
+}

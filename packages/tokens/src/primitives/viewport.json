@@ -1,0 +1,26 @@
+{
+  "viewport": {
+    "$type": "viewport",
+    "mobile": {
+      "$value": "320px"
+    },
+    "smartphone": {
+      "$value": "480px"
+    },
+    "tablet-s": {
+      "$value": "600px"
+    },
+    "tablet": {
+      "$value": "768px"
+    },
+    "desktop-s": {
+      "$value": "900px"
+    },
+    "desktop": {
+      "$value": "1024px"
+    },
+    "screen": {
+      "$value": "1200px"
+    }
+  }
+}
