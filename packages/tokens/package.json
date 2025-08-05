@@ -12,6 +12,6 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "style-dictionary": "^5.0.1"
+    "style-dictionary": "^4.4.0"
   }
 }
