@@ -10,6 +10,16 @@
           "format": "css/variables"
         }
       ]
+    },
+    "ts": {
+      "transformGroup": "js",
+      "buildPath": "build/",
+      "files": [
+        {
+          "destination": "tokens.ts",
+          "format": "javascript/es6"
+        }
+      ]
     }
   }
 }
