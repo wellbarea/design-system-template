@@ -1,0 +1,19 @@
+{
+  "name": "@design-system/icons",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.tsx --format cjs,esm --dts"
+  },
+  "keywords": [],
+  "author": "",
+  "files": [
+    "fonts",
+    "src",
+    "styles.css"
+  ],
+  "license": "ISC",
+  "description": ""
+}

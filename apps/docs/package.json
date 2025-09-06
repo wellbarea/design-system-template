@@ -11,7 +11,10 @@
     "lint": "eslint ./stories/*.stories.tsx --max-warnings 0"
   },
   "dependencies": {
-    "@acme/ui": "*",
+    "@design-system/ui": "*",
+    "@design-system/icons": "*",
+    "@design-system/reset-css": "*",
+    "@design-system/tokens": "*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
