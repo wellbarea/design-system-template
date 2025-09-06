@@ -3,7 +3,7 @@
   "platforms": {
     "scss": {
       "transformGroup": "css",
-      "buildPath": "build/",
+      "buildPath": "dist/",
       "files": [
         {
           "destination": "variables.css",
@@ -13,7 +13,7 @@
     },
     "ts": {
       "transformGroup": "js",
-      "buildPath": "build/",
+      "buildPath": "dist/",
       "files": [
         {
           "destination": "tokens.ts",

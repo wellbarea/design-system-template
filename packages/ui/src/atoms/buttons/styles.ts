@@ -10,15 +10,15 @@ interface StyledProps {
 
 const sizeStyles = {
   sm: css`
-    padding: 6px 10px;
-    font-size: 0.875rem;
+    padding: var(--spacing-s) var(--spacing-m);
+    font-size: var(--typography-button2-size, 0.875rem);
   `,
   md: css`
-    padding: 8px 14px;
-    font-size: 1rem;
+    padding: var(--spacing-m) 14px;
+    font-size: var(--typography-button1-size, 1rem);
   `,
   lg: css`
-    padding: 12px 18px;
+    padding: var(--spacing-l) var(--spacing-xl);
     font-size: 1.125rem;
   `,
 };

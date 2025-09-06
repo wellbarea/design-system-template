@@ -9,7 +9,7 @@ export const DefaultLayoutRoot = styled.div<{
   color: ${(p) =>
     p.$theme === "dark"
       ? "var(--colors-text-on-primary, #ffffff)"
-      : "var(--colors-text-on-background, #180840)"};
+      : "var(--colors-text-on-background)"};
 `;
 
 export const Main = styled.main<{ $padding: string; $maxWidth: string }>`
@@ -19,7 +19,7 @@ export const Main = styled.main<{ $padding: string; $maxWidth: string }>`
 `;
 
 export const Footer = styled.footer`
-  padding: 16px;
+  padding: var(--spacing-l);
   text-align: center;
 `;
 

@@ -10,12 +10,12 @@ export const HeaderRoot = styled.header<{
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
-  height: ${(p) => p.$height}px;
+  padding: 0 var(--spacing-l);
+  height: ${(p) => `calc(${p.$height}px)`};
   background: ${(p) => {
     switch (p.$variant) {
       case "transparent":
-        return "transparent";
+        return "var(--colors-background-transparent)";
       case "inverse":
         return "var(--colors-primary-700)";
       default:
@@ -27,14 +27,14 @@ export const HeaderRoot = styled.header<{
       ? "var(--colors-text-on-primary)"
       : "var(--colors-text-on-background)"};
   box-shadow: ${(p) =>
-    p.$sticky ? "0 1px 0 var(--colors-background-divider)" : "none"};
+    p.$sticky ? `0 1px 0 var(--colors-background-divider)` : "none"};
   z-index: ${(p) => (p.$sticky ? 50 : "auto")};
 `;
 
 export const HeaderLeft = styled.div`
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--spacing-l);
 `;
 
 export const LogoButton = styled.button`
@@ -49,7 +49,7 @@ export const Nav = styled.nav``;
 
 export const NavList = styled.ul`
   display: flex;
-  gap: 12px;
+  gap: var(--spacing-m);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -72,7 +72,7 @@ export const NavButton = styled.button`
 export const HeaderActions = styled.div`
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-m);
 `;
 
 export default HeaderRoot;

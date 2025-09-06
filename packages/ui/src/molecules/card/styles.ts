@@ -7,7 +7,7 @@ export const CardRoot = styled.div<{
   $bg?: string | undefined;
 }>`
   border: 1px solid var(--colors-background-divider, rgba(0, 0, 0, 0.06));
-  padding: ${(p) => p.$padding}px;
+  padding: ${(p) => `calc(${p.$padding}px)`};
   border-radius: 8px;
   max-width: 320px;
   background: ${(p) => p.$bg ?? "var(--colors-background-paper)"};
@@ -38,7 +38,7 @@ export const CardTitle = styled.h3`
 `;
 
 export const CardDescription = styled.p`
-  margin: 8px 0 0;
+  margin: var(--spacing-s) 0 0;
   color: var(--colors-text-on-background-medium);
 `;
 
