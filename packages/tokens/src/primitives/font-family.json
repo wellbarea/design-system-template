@@ -1,6 +1,5 @@
 {
   "fontFamily": {
-    "$type": "fontFamily",
     "primary": {
       "$value": "Inter, sans-serif"
     },

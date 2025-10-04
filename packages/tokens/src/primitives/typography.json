@@ -1,6 +1,5 @@
 {
   "typography": {
-    "$type": "typography",
     "h1": {
       "size": {
         "$value": "94px"

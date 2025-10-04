@@ -1,6 +1,5 @@
 {
   "fontWeight": {
-    "$type": "fontWeight",
     "light": {
       "$value": 300
     },

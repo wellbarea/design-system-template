@@ -1,6 +1,5 @@
 {
   "spacing": {
-    "$type": "spacing",
     "0": {
       "$value": "0"
     },

@@ -1,6 +1,5 @@
 {
   "colors": {
-    "$type": "color",
     "neutral": {
       "50": {
         "$value": "#e8e6ec"

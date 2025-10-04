@@ -1,6 +1,5 @@
 {
   "viewport": {
-    "$type": "viewport",
     "mobile": {
       "$value": "320px"
     },
