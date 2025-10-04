@@ -38,9 +38,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const isDisabled = Boolean(disabled) || loading;
 
-    const typeAttr =
-      (type as "submit" | "reset" | "button" | undefined) ?? "button";
-
     return (
       <ButtonRoot
         $fullWidth={fullWidth}
@@ -51,12 +48,13 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={loading || undefined}
         disabled={isDisabled}
         ref={ref}
-        type={typeAttr}
+        type={type ?? "button"}
         {...rest}
       >
         {startIcon ? (
           <ButtonIcon $position="start">{startIcon}</ButtonIcon>
         ) : null}
+
         <ButtonContent>{children}</ButtonContent>
         {endIcon ? <ButtonIcon $position="end">{endIcon}</ButtonIcon> : null}
       </ButtonRoot>

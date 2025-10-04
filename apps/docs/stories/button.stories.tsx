@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Button } from "@design-system/ui/button";
+import { Button } from "@design-system/ui";
 
 const meta: Meta<typeof Button> = {
+  title: "ATOMS/Button",
   component: Button,
+  parameters: {
+    layout: "centered",
+  },
   argTypes: {
     type: {
       control: { type: "radio" },

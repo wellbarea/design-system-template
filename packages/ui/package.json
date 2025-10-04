@@ -8,7 +8,7 @@
     "dist"
   ],
   "exports": {
-    "./button": {
+    ".": {
       "types": "./src/index.tsx",
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
