@@ -12,17 +12,7 @@ const preview: Preview = {
         order: ["TOKENS", "ATOMS", "MOLECULES", "ORGANISMS", "TEMPLATES", "*"],
       },
     },
-    controls: {
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
-      },
-      docs: {
-        source: {
-          language: "tsx",
-        },
-      },
-    },
+    controls: {},
     backgrounds: {
       default: "light",
       values: [

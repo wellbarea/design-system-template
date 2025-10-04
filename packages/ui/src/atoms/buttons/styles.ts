@@ -26,12 +26,12 @@ const sizeStyles = {
 const variantStyles = {
   primary: css`
     background: var(--colors-main-primary);
-    color: var(--colors-text-on-primary);
+    color: var(--colors-neutral-50);
     border: 1px solid transparent;
   `,
   secondary: css`
     background: var(--colors-background-paper);
-    color: var(--colors-text-on-background);
+    color: var(--colors-neutral-50);
     border: 1px solid var(--colors-primary-100);
   `,
   tertiary: css`

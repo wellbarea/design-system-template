@@ -6,6 +6,7 @@ const meta: Meta<typeof DefaultLayout> = {
   title: "TEMPLATES/Layout",
   component: DefaultLayout,
   parameters: { controls: { expanded: true }, layout: "centered" },
+  tags: ["autodocs"],
 };
 
 export default meta;

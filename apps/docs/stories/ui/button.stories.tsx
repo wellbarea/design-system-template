@@ -6,7 +6,14 @@ const meta: Meta<typeof Button> = {
   component: Button,
   parameters: {
     layout: "centered",
+    docs: {
+      description: {
+        component:
+          "Button primário usado para ações principais. Aceita props como `children`, `type`, `onClick`, `disabled`, `variant` e `size`. Use o `args` abaixo para ver variações.",
+      },
+    },
   },
+  tags: ["autodocs"],
   argTypes: {
     type: {
       control: { type: "radio" },

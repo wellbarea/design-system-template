@@ -6,6 +6,7 @@ const meta: Meta<typeof Header> = {
   title: "ORGANISMS/Header",
   component: Header,
   parameters: { controls: { expanded: true }, layout: "centered" },
+  tags: ["autodocs"],
 };
 
 export default meta;

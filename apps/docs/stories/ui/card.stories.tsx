@@ -9,6 +9,7 @@ const meta: Meta<typeof Card> = {
     controls: { expanded: true },
     layout: "centered",
   },
+  tags: ["autodocs"],
 };
 
 export default meta;
