@@ -5,204 +5,132 @@ This is a community-maintained example. If you experience a problem, please subm
 This guide explains how to use a React design system starter powered by:
 
 - 🏎 [Turborepo](https://turborepo.com) — High-performance build system for Monorepos
-- 🚀 [React](https://reactjs.org/) — JavaScript library for user interfaces
-- 🛠 [Tsup](https://github.com/egoist/tsup) — TypeScript bundler powered by esbuild
-- 📖 [Storybook](https://storybook.js.org/) — UI component environment powered by Vite
 
-As well as a few others tools preconfigured:
+# Design System Template (Turborepo)
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-- [Changesets](https://github.com/changesets/changesets) for managing versioning and changelogs
-- [GitHub Actions](https://github.com/changesets/action) for fully automated package publishing
+Este repositório é um exemplo starter para criar um Design System em um monorepo gerenciado com Turborepo. O objetivo é fornecer uma base com Storybook, compilação com tsup, linting e um fluxo de release com Changesets.
 
-## Using this example
+Principais ferramentas usadas
 
-Run the following command:
+- Turborepo — orquestra tarefas e builds em monorepos
+- React + TypeScript — biblioteca e tipagem para componentes
+- Tsup (esbuild) — empacotador rápido para bibliotecas
+- Storybook (Vite) — ambiente de preview e documentação de componentes
+- Changesets + GitHub Actions — versão e publicação automatizadas
+
+Pré-requisitos
+
+- Node.js (LTS recomendado)
+- pnpm (workspace-aware) — instalar globalmente: `npm i -g pnpm`
+
+Como começar
+
+1. Instale dependências:
 
 ```sh
-npx create-turbo@latest -e design-system
+pnpm install
 ```
 
-### Useful Commands
+2. Rodar o Storybook em modo desenvolvimento (docs/local):
 
-- `pnpm build` - Build all packages, including the Storybook site
-- `pnpm dev` - Run all packages locally and preview with Storybook
-- `pnpm lint` - Lint all packages
-- `pnpm changeset` - Generate a changeset
-- `pnpm clean` - Clean up all `node_modules` and `dist` folders (runs each package's clean script)
+```sh
+pnpm dev --filter=docs...
+# ou, a partir da raiz que já possui um script que roda tudo:
+pnpm dev
+```
 
-## Turborepo
+3. Build (compila todos os pacotes, incluindo site do Storybook):
 
-[Turborepo](https://turborepo.com) is a high-performance build system for JavaScript and TypeScript codebases. It was designed after the workflows used by massive software engineering organizations to ship code at scale. Turborepo abstracts the complex configuration needed for monorepos and provides fast, incremental builds with zero-configuration remote caching.
+```sh
+pnpm build
+```
 
-Using Turborepo simplifies managing your design system monorepo, as you can have a single lint, build, test, and release process for all packages. [Learn more](https://vercel.com/blog/monorepos-are-changing-how-teams-build-software) about how monorepos improve your development workflow.
+Comandos úteis
 
-## Apps & Packages
+- pnpm dev — executa pacotes em modo desenvolvimento (inclui Storybook)
+- pnpm build — compila todos os pacotes (usa turborpo para paralelizar e cache)
+- pnpm lint — roda ESLint em todos os pacotes
+- pnpm changeset — cria um changeset para versionamento/publish
+- pnpm clean — remove node_modules e dist (cada pacote executa seu script clean)
 
-This Turborepo includes the following packages and applications:
+Estrutura principal do monorepo
 
-- `apps/docs`: Component documentation site with Storybook
-- `packages/ui`: Core React components
-- `packages/typescript-config`: Shared `tsconfig.json`s used throughout the Turborepo
-- `packages/eslint-config`: ESLint preset
+- apps/docs — site de documentação (Storybook)
+- packages/ui — biblioteca de componentes React (compiled via tsup)
+- packages/typescript-config — tsconfigs compartilhados
+- packages/eslint-config — regras ESLint compartilhadas
 
-Each package and app is 100% [TypeScript](https://www.typescriptlang.org/). Workspaces enables us to "hoist" dependencies that are shared between packages to the root `package.json`. This means smaller `node_modules` folders and a better local dev experience. To install a dependency for the entire monorepo, use the `-w` workspaces flag with `pnpm add`.
+Dicas rápidas sobre a lib (`packages/ui`)
 
-This example sets up your `.gitignore` to exclude all generated files, other folders like `node_modules` used to store your dependencies.
+- Cada componente costuma ser um arquivo em `ui/src`.
+- O `tsup` gera `dist/` com versões ESM/CJS e declarações de tipos (.d.ts).
+- Garanta que novas exportações de componente estejam refletidas no `exports` do `package.json` do pacote (usa subpath exports para melhores resoluções).
 
-### Compilation
+Exemplo de comando tsup usado internamente
 
-To make the ui library code work across all browsers, we need to compile the raw TypeScript and React code to plain JavaScript. We can accomplish this with `tsup`, which uses `esbuild` to greatly improve performance.
-
-Running `pnpm build` from the root of the Turborepo will run the `build` command defined in each package's `package.json` file. Turborepo runs each `build` in parallel and caches & hashes the output to speed up future builds.
-
-For `@acme/ui`, the `build` command is equivalent to the following:
-
-```bash
+```sh
 tsup src/*.tsx --format esm,cjs --dts --external react
 ```
 
-`tsup` compiles all of the components in the design system individually, into both ES Modules and CommonJS formats as well as their TypeScript types. The `package.json` for `@acme/ui` then instructs the consumer to select the correct format:
+Storybook
 
-```json:ui/package.json
-{
-  "name": "@acme/ui",
-  "version": "0.0.0",
-  "sideEffects": false,
-  "exports":{
-    "./button": {
-      "types": "./src/button.tsx",
-      "import": "./dist/button.mjs",
-      "require": "./dist/button.js"
-    }
-  }
-}
+- Storybook está configurado para usar Vite e busca histórias dentro de `stories/`.
+- Scripts fornecidos:
+  - `pnpm dev` (inicia Storybook com hot-reload, normalmente em http://localhost:6006)
+  - `pnpm build` (constrói site estático do Storybook)
+  - `pnpm preview-storybook` (serve a versão estática gerada)
+
+Versionamento e publicação (Changesets)
+
+Este repositório usa Changesets para controlar versões e gerar changelogs. Para publicar via GitHub Actions você precisa configurar segredos:
+
+- NPM_TOKEN — token para publicar no npm
+- GITHUB_TOKEN — usado pelas Actions para autenticação
+
+Fluxo para gerar changelog e publicar
+
+1. Criar um changeset (local):
+
+```sh
+pnpm changeset
 ```
 
-Run `pnpm build` to confirm compilation is working correctly. You should see a folder `ui/dist` which contains the compiled output.
+2. Depois de criar e commitar changesets, ao subir para o repositório o workflow de release (Changesets Action) executará:
 
-```bash
-ui
-└── dist
-    ├── button.d.ts  <-- Types
-    ├── button.js    <-- CommonJS version
-    ├── button.mjs   <-- ES Modules version
-    └── button.d.mts   <-- ES Modules version with Types
-```
-
-## Components
-
-Each file inside of `ui/src` is a component inside our design system. For example:
-
-```tsx:ui/src/Button.tsx
-import * as React from 'react';
-
-export interface ButtonProps {
-  children: React.ReactNode;
-}
-
-export function Button(props: ButtonProps) {
-  return <button>{props.children}</button>;
-}
-
-Button.displayName = 'Button';
-```
-
-When adding a new file, ensure that its specifier is defined in `package.json` file:
-
-```json:ui/package.json
-{
-  "name": "@acme/ui",
-  "version": "0.0.0",
-  "sideEffects": false,
-  "exports":{
-    "./button": {
-      "types": "./src/button.tsx",
-      "import": "./dist/button.mjs",
-      "require": "./dist/button.js"
-    }
-    // Add new component exports here
-  }
-}
-```
-
-## Storybook
-
-Storybook provides us with an interactive UI playground for our components. This allows us to preview our components in the browser and instantly see changes when developing locally. This example preconfigures Storybook to:
-
-- Use Vite to bundle stories instantly (in milliseconds)
-- Automatically find any stories inside the `stories/` folder
-- Support using module path aliases like `@acme/ui` for imports
-- Write MDX for component documentation pages
-
-For example, here's the included Story for our `Button` component:
-
-```js:apps/docs/stories/button.stories.mdx
-import { Button } from '@acme/ui/button';
-import { Meta, Story, Preview, Props } from '@storybook/addon-docs/blocks';
-
-<Meta title="Components/Button" component={Button} />
-
-# Button
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec euismod, nisl eget consectetur tempor, nisl nunc egestas nisi, euismod aliquam nisl nunc euismod.
-
-## Props
-
-<Props of={Box} />
-
-## Examples
-
-<Preview>
-  <Story name="Default">
-    <Button>Hello</Button>
-  </Story>
-</Preview>
-```
-
-This example includes a few helpful Storybook scripts:
-
-- `pnpm dev`: Starts Storybook in dev mode with hot reloading at `localhost:6006`
-- `pnpm build`: Builds the Storybook UI and generates the static HTML files
-- `pnpm preview-storybook`: Starts a local server to view the generated Storybook UI
-
-## Versioning & Publishing Packages
-
-This example uses [Changesets](https://github.com/changesets/changesets) to manage versions, create changelogs, and publish to npm. It's preconfigured so you can start publishing packages immediately.
-
-You'll need to create an `NPM_TOKEN` and `GITHUB_TOKEN` and add it to your GitHub repository settings to enable access to npm. It's also worth installing the [Changesets bot](https://github.com/apps/changeset-bot) on your repository.
-
-### Generating the Changelog
-
-To generate your changelog, run `pnpm changeset` locally:
-
-1. **Which packages would you like to include?** – This shows which packages and changed and which have remained the same. By default, no packages are included. Press `space` to select the packages you want to include in the `changeset`.
-1. **Which packages should have a major bump?** – Press `space` to select the packages you want to bump versions for.
-1. If doing the first major version, confirm you want to release.
-1. Write a summary for the changes.
-1. Confirm the changeset looks as expected.
-1. A new Markdown file will be created in the `changeset` folder with the summary and a list of the packages included.
-
-### Releasing
-
-When you push your code to GitHub, the [GitHub Action](https://github.com/changesets/action) will run the `release` script defined in the root `package.json`:
-
-```bash
+```sh
 turbo run build --filter=docs^... && changeset publish
 ```
 
-Turborepo runs the `build` script for all publishable packages (excluding docs) and publishes the packages to npm. By default, this example includes `acme` as the npm organization. To change this, do the following:
+Alterando o scope (escopo npm)
 
-- Rename folders in `packages/*` to replace `acme` with your desired scope
-- Search and replace `acme` with your desired scope
-- Re-run `pnpm install`
+Por padrão o exemplo usa o escopo `@acme` nos `package.json`. Para alterá-lo:
 
-To publish packages to a private npm organization scope, **remove** the following from each of the `package.json`'s
+1. Renomeie as pastas dentro de `packages/` se necessário
+2. Faça um search & replace de `acme` pelo seu escopo desejado
+3. Remova `publishConfig.access: public` dos `package.json` se for publicar em um registro privado
+4. Rode `pnpm install` novamente
 
-```diff
-- "publishConfig": {
--  "access": "public"
-- },
-```
+Contribuindo
+
+- Abra issues ou PRs com correções. Se encontrar problemas, preferimos PRs com a correção já pronta.
+- Mantenha o estilo definido (ESLint + Prettier). Execute `pnpm lint` antes de submeter PRs.
+
+Problemas comuns e soluções rápidas
+
+- Storybook não inicia / portas ocupadas: verifique processos em 6006 e limpe caches do pnpm (pnpm store prune).
+- Erros de tipagem após mover arquivos: verifique `paths`/`tsconfig` compartilhado em `packages/typescript-config`.
+- Publicação falha na Action: confirme `NPM_TOKEN` e `GITHUB_TOKEN` nos segredos do repositório.
+
+Sugestões e próximos passos
+
+- Adicionar badges no topo do README (build, npm version, storybook link)
+- Incluir exemplos de uso (quickstart) do `@acme/ui/button` com snippets de import
+- Automatizar checks (pre-push hooks) para lint/format
+
+Licença
+
+Coloque aqui a licença do seu projeto (por exemplo: MIT) ou mantenha conforme a sua política.
+
+---
+
+Se quiser que eu adicione badges, exemplos de import/usage ou traduza termos específicos, diga qual estilo de README prefere (mais curto, mais detalhado com exemplos de código, ou bilíngue) e eu ajusto.
