@@ -1,11 +1,8 @@
 import { styled, css } from "styled-components";
 
 interface StyledProps {
-  $variant: "primary" | "secondary" | "tertiary" | "ghost";
+  $variant: "primary" | "secondary" | "tertiary";
   $size: "sm" | "md" | "lg";
-  $fullWidth: boolean;
-  $isDisabled: boolean;
-  $loading: boolean;
 }
 
 const sizeStyles = {
@@ -27,22 +24,14 @@ const variantStyles = {
   primary: css`
     background: var(--colors-main-primary);
     color: var(--colors-neutral-50);
-    border: 1px solid transparent;
   `,
   secondary: css`
-    background: var(--colors-background-paper);
+    background: var(--colors-main-secondary);
     color: var(--colors-neutral-50);
-    border: 1px solid var(--colors-primary-100);
   `,
   tertiary: css`
     background: transparent;
     color: var(--colors-main-primary);
-    border: 1px solid transparent;
-  `,
-  ghost: css`
-    background: transparent;
-    color: var(--colors-text-on-background);
-    border: 1px dashed transparent;
   `,
 };
 
@@ -52,6 +41,7 @@ export const ButtonRoot = styled.button<StyledProps>`
   justify-content: center;
   gap: 8px;
   border-radius: 6px;
+  border: none;
   cursor: pointer;
   transition:
     background 120ms ease,
@@ -59,42 +49,16 @@ export const ButtonRoot = styled.button<StyledProps>`
     opacity 120ms ease;
   user-select: none;
   white-space: nowrap;
-  ${(p) => sizeStyles[p.$size]}
-  ${(p) => variantStyles[p.$variant]}
-  ${(p) =>
-    p.$fullWidth &&
-    css`
-      width: 100%;
-    `}
-  ${(p) =>
-    p.$isDisabled &&
-    css`
-      opacity: 0.6;
-      cursor: not-allowed;
-    `}
-  ${(p) =>
-    p.$loading &&
-    css`
-      pointer-events: none;
-    `}
 
-  &:focus {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--shadow-02dp);
-  }
+  ${(p) => sizeStyles[p.$size]}
+
+  ${(p) => variantStyles[p.$variant]}
 `;
 
 export const ButtonContent = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-`;
-
-export const ButtonIcon = styled.span<{ $position: "start" | "end" }>`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 0;
 `;
 
 export default ButtonRoot;

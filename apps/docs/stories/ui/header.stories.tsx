@@ -1,12 +1,26 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Header, type HeaderProps } from "@design-system/ui";
-import { Button } from "@design-system/ui";
 
 const meta: Meta<typeof Header> = {
   title: "ORGANISMS/Header",
   component: Header,
-  parameters: { controls: { expanded: true }, layout: "centered" },
+  parameters: {
+    controls: { expanded: true },
+    layout: "centered",
+    docs: {
+      description: {
+        component:
+          "Card componente para exibir conteúdo em bloco com título, descrição e opções visuais como sombra. Aceita props como `title`, `description`, `children`, `shadow` (boolean) e outras props de container. Use os `args` abaixo para ver variações e testar o conteúdo do `children`.",
+      },
+    },
+  },
   tags: ["autodocs"],
+  argTypes: {
+    variant: {
+      control: { type: "select" },
+      options: ["default", "inverse"],
+    },
+  },
 };
 
 export default meta;
@@ -16,49 +30,12 @@ type Story = StoryObj<typeof Header>;
 export const Default: Story = {
   render: (props: Partial<HeaderProps>) => <Header {...props} />,
   args: {
-    logo: <strong>Brand</strong>,
-    navItems: [],
-    sticky: false,
     variant: "default",
-    height: 64,
   },
 };
 
-export const WithNav: Story = {
+export const Inverse: Story = {
   render: (props: Partial<HeaderProps>) => (
-    <Header
-      {...props}
-      logo={<strong>Brand</strong>}
-      navItems={[
-        { label: "Home", href: "/" },
-        { label: "About", href: "/about" },
-      ]}
-    />
-  ),
-};
-
-export const Sticky: Story = {
-  render: (props: Partial<HeaderProps>) => (
-    <Header logo={<strong>Brand</strong>} sticky {...props} />
-  ),
-  args: {
-    sticky: true,
-  },
-};
-
-export const Transparent: Story = {
-  render: (props: Partial<HeaderProps>) => (
-    <Header logo={<strong>Brand</strong>} variant="transparent" {...props} />
-  ),
-};
-
-export const CustomActions: Story = {
-  render: (props: Partial<HeaderProps>) => (
-    <Header
-      actions={<Button>Sign in</Button>}
-      logo={<strong>Brand</strong>}
-      navItems={[{ label: "Docs", href: "/docs" }]}
-      {...props}
-    />
+    <Header variant="inverse" {...props} />
   ),
 };

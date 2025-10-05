@@ -1,26 +1,24 @@
 import { styled } from "styled-components";
 
 export const DefaultLayoutRoot = styled.div<{
-  $background?: string;
-  $theme?: "light" | "dark";
+  $theme: "light" | "dark";
 }>`
-  background: ${(p) => p.$background ?? "transparent"};
-  min-height: 100vh;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: ${(p) =>
+    p.$theme === "dark"
+      ? "var(--colors-neutral-900)"
+      : "var(--colors-neutral-50)"};
   color: ${(p) =>
     p.$theme === "dark"
-      ? "var(--colors-text-on-primary, #ffffff)"
-      : "var(--colors-text-on-background)"};
-`;
-
-export const Main = styled.main<{ $padding: string; $maxWidth: string }>`
-  padding: ${(p) => p.$padding};
-  max-width: ${(p) => p.$maxWidth};
-  margin: 0 auto;
+      ? "var(--colors-neutral-50)"
+      : "var(--colors-neutral-900)"};
 `;
 
 export const Footer = styled.footer`
   padding: var(--spacing-l);
   text-align: center;
 `;
-
-export default DefaultLayoutRoot;
